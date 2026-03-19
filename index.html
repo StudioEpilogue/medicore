@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>메디코어 내과 | 강남역 건강검진 · 전문의 분과 진료</title>
+    <meta name="description" content="본질에 집중하는 바른 진료, 메디코어입니다. 소화기내과, 순환기내과 전문의의 정밀 건강검진과 맞춤형 진료를 경험하세요.">
+    <meta name="keywords" content="메디코어, 강남역내과, 강남건강검진, 소화기내과, 야간진료병원">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <style>
+        :root {
+            --primary: #0066ff;
+            --primary-dark: #004dc2;
+            --secondary: #eef5ff;
+            --text-main: #222;
+            --text-sub: #666;
+            --white: #ffffff;
+            --bg-light: #f9f9fb;
+            --border-light: #e9ecef;
+            --transition: all 0.3s ease;
+        }
+
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Noto Sans KR', sans-serif; color: var(--text-main); line-height: 1.7; overflow-x: hidden; background-color: var(--white); padding-bottom: 70px; /* 하단 고정바 공간 */ }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .section-padding { padding: 100px 0; }
+        
+        
+        .title-group { text-align: center; margin-bottom: 60px; }
+        .title-group h2 { font-size: 2.5rem; font-weight: 700; margin-bottom: 15px; position: relative; display: inline-block; }
+        .title-group h2::after { content: ''; width: 50px; height: 3px; background: var(--primary); position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); }
+        .title-group p { color: var(--text-sub); font-size: 1.1rem; }
+
+        
+        header { width: 100%; height: 80px; display: flex; align-items: center; position: fixed; top: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); z-index: 1000; box-shadow: 0 2px 15px rgba(0,0,0,0.05); }
+        header .container { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); letter-spacing: -1px; }
+        nav ul { display: flex; gap: 40px; }
+        nav ul li a { font-weight: 500; transition: var(--transition); }
+        nav ul li a:hover { color: var(--primary); }
+        .btn-header { padding: 10px 25px; background: var(--primary); color: var(--white); border-radius: 5px; font-weight: 600; font-size: 0.95rem; }
+
+        
+        .hero { height: 100vh; background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1920&q=80') center/cover; display: flex; align-items: center; color: var(--white); }
+        .hero-content { max-width: 700px; }
+        .hero-content h1 { font-size: 3.5rem; line-height: 1.2; margin-bottom: 25px; font-weight: 700; }
+        .hero-content p { font-size: 1.25rem; margin-bottom: 40px; opacity: 0.9; }
+        .hero-btns { display: flex; gap: 15px; }
+        .btn-main { padding: 18px 35px; background: var(--primary); color: var(--white); border-radius: 4px; font-weight: 700; font-size: 1.1rem; border: 2px solid var(--primary); transition: var(--transition); }
+        .btn-sub { padding: 18px 35px; background: transparent; color: var(--white); border-radius: 4px; font-weight: 700; font-size: 1.1rem; border: 2px solid var(--white); transition: var(--transition); cursor: pointer; }
+        .btn-main:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+        .btn-sub:hover { background: var(--white); color: var(--primary); }
+
+        
+        .info-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: -60px; z-index: 10; position: relative; }
+        .info-box { padding: 40px; color: var(--white); }
+        .info-box:nth-child(1) { background: #0056e0; }
+        .info-box:nth-child(2) { background: #004bc4; }
+        .info-box:nth-child(3) { background: #003da1; }
+        .info-box h3 { font-size: 1.4rem; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .info-box p { font-size: 0.95rem; opacity: 0.8; }
+        .time-list { margin-top: 15px; }
+        .time-list li { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 5px; }
+
+        
+        .services { background: var(--bg-light); }
+        .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .service-card { background: var(--white); padding: 50px 30px; border-radius: 12px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: var(--transition); border-bottom: 4px solid transparent; }
+        .service-card:hover { transform: translateY(-10px); border-color: var(--primary); }
+        .service-card i { font-size: 3rem; color: var(--primary); margin-bottom: 25px; display: block; }
+        .service-card h4 { font-size: 1.3rem; margin-bottom: 15px; }
+        .service-card p { color: var(--text-sub); font-size: 0.95rem; }
+
+        
+        .equipment { background: var(--white); }
+        .equip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .equip-item { border-radius: 15px; overflow: hidden; position: relative; height: 300px; }
+        .equip-img { width: 100%; height: 100%; background: #f1f3f5; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; color: #adb5bd; }
+        .equip-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.8)); padding: 20px; color: #fff; }
+
+        
+        .doctors { background-color: var(--bg-light); }
+        .chief-doctor { margin-bottom: 100px; }
+        .doc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 50px; align-items: center; }
+        .doc-img-placeholder { width: 100%; height: 400px; background-color: #f1f3f5; border-radius: 20px; box-shadow: 10px 10px 30px rgba(0,0,0,0.03); display: flex; align-items: center; justify-content: center; color: #adb5bd; border: 2px dashed var(--border-light); }
+        .doc-info .position { color: var(--primary); font-weight: 600; display: block; margin-bottom: 10px; font-size: 1rem; }
+        .doc-info h3 { font-size: 2.2rem; margin-bottom: 20px; font-weight: 700; line-height: 1.3; }
+        .doc-info p { margin-bottom: 25px; color: var(--text-sub); font-size: 1rem; line-height: 1.8; }
+        .doc-info ul li { position: relative; padding-left: 30px; margin-bottom: 12px; font-size: 1rem; color: #495057; }
+        .doc-info ul li i { position: absolute; left: 0; top: 3px; color: var(--primary); font-size: 1.2rem; }
+
+        
+        .staff-slider-section { background-color: var(--white); border-radius: 30px; padding: 60px 0; }
+        .staff-swiper { padding-bottom: 60px; }
+        .staff-card { background: var(--white); border-radius: 20px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border: 1px solid var(--border-light); height: 100%; }
+        .staff-img-placeholder { width: 100%; height: 220px; background-color: #f8f9fa; display: flex; align-items: center; justify-content: center; color: #ced4da; }
+        .staff-info { padding: 25px; text-align: center; }
+        .staff-dept { color: var(--primary); font-weight: 600; font-size: 0.9rem; margin-bottom: 8px; display: block; }
+
+        
+        .map-wrapper { width: 100%; height: 450px; background: #eee; border-radius: 20px; overflow: hidden; }
+        .map-info-footer { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-top: 40px; }
+
+        
+        .time-table-wrapper { max-width: 900px; margin: 0 auto; background: var(--bg-light); border-radius: 20px; padding: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .time-info-card { background: var(--white); padding: 30px; border-radius: 15px; }
+        .time-row { display: flex; justify-content: space-between; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px dashed #eee; font-size: 0.95rem; }
+        .text-red { color: #ff4d4d; font-weight: 600; }
+
+    
+        .news-section { background: var(--bg-light); }
+        .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .news-card { background: #fff; padding: 25px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.03); }
+        .news-date { font-size: 0.85rem; color: var(--text-sub); }
+        .news-title { font-weight: 600; margin: 10px 0; display: block; }
+
+        
+        .cta { background: var(--primary); color: var(--white); text-align: center; padding: 80px 0; }
+        footer { background: #1a1c1f; color: #9ea3ac; padding: 80px 0 30px; font-size: 0.95rem; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 50px; }
+        .copy { border-top: 1px solid #2d3136; padding-top: 30px; text-align: center; }
+
+        
+        .quick-menu { position: fixed; right: 30px; bottom: 100px; z-index: 999; display: flex; flex-direction: column; gap: 10px; }
+        .quick-item { width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 1.3rem; box-shadow: 0 4px 15px rgba(0,0,0,0.2); transition: var(--transition); }
+        .btn-call { background: var(--primary); }
+        .btn-kakao { background: #fee500; color: #3c1e1e; }
+        .btn-top { background: #333; }
+
+        
+        .mobile-bar { display: none; position: fixed; bottom: 0; left: 0; right: 0; height: 70px; background: #fff; z-index: 1001; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); grid-template-columns: repeat(3, 1fr); }
+        .bar-item { display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 600; color: #444; border-right: 1px solid #f0f0f0; }
+        .bar-item i { font-size: 1.2rem; margin-bottom: 4px; color: var(--primary); }
+        .bar-item:last-child { border-right: none; background: var(--primary); color: #fff; }
+        .bar-item:last-child i { color: #fff; }
+
+        
+        @media (max-width: 992px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .info-row { grid-template-columns: 1fr; margin-top: 0; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .mobile-bar { display: grid; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">MEDICORE</div>
+            <nav>
+                <ul>
+                    <li><a href="#home">홈</a></li>
+                    <li><a href="#services">진료과목</a></li>
+                    <li><a href="#equipment">의료장비</a></li>
+                    <li><a href="#doctor">의료진</a></li>
+                    <li><a href="#contact">오시는길</a></li>
+                </ul>
+            </nav>
+            <a href="https://booking.naver.com" target="_blank" class="btn-header">간편예약</a>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>본질에 집중하는<br>바른 진료, 메디코어</h1>
+                <p>환자 중심의 프리미엄 의료 서비스를 경험하세요.</p>
+                <div class="hero-btns">
+                    <a href="#services" class="btn-main">진료안내 확인</a>
+                    <a href="tel:02-1234-5678" class="btn-sub">전화 상담</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="info-row">
+            <div class="info-box">
+                <h3><i class="fas fa-clock"></i> 진료시간</h3>
+                <ul class="time-list">
+                    <li><span>평 일</span> <span>09:30 - 18:30</span></li>
+                    <li><span>화/목(야간)</span> <span>09:30 - 20:30</span></li>
+                    <li><span>토요일</span> <span>09:30 - 14:00</span></li>
+                </ul>
+            </div>
+            <div class="info-box">
+                <h3><i class="fas fa-phone-alt"></i> 예약/문의</h3>
+                <p style="font-size: 1.8rem; font-weight: 700; margin: 10px 0;">02-1234-5678</p>
+                <p>점심시간: 13:00 - 14:00</p>
+            </div>
+            <div class="info-box">
+                <h3><i class="fas fa-calendar-check"></i> 빠른예약</h3>
+                <p>대기 없는 진료를 위해<br>온라인 예약을 이용해 주세요.</p>
+                <a href="https://booking.naver.com" target="_blank"
+                style="margin-top:15px; display:inline-block; border-bottom:1px solid #fff; font-weight: 700;">
+                네이버 예약하기 →
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <section class="services section-padding" id="services">
+        <div class="container">
+            <div class="title-group">
+                <h2>진료과목</h2>
+                <p>분야별 전문의가 협진하여 최상의 결과를 만들어냅니다.</p>
+            </div>
+            <div class="service-grid">
+                <div class="service-card">
+                    <i class="fas fa-stethoscope"></i>
+                    <h4>프리미엄 건강검진</h4>
+                    <p>최신 장비를 통한 5대암 검진 및 정밀 내시경</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-heartbeat"></i>
+                    <h4>심혈관·내과질환</h4>
+                    <p>고혈압, 당뇨, 심부전 등 만성질환 집중 관리</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-syringe"></i>
+                    <h4>수액·영양치료</h4>
+                    <p>개인별 컨디션에 맞춘 맞춤형 영양 공급</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="equipment section-padding" id="equipment">
+        <div class="container">
+            <div class="title-group">
+                <h2>최첨단 의료장비</h2>
+                <p>정확한 진단은 우수한 장비로부터 시작됩니다.</p>
+            </div>
+            <div class="equip-grid">
+                <div class="equip-item">
+                    <div class="equip-img">Olympus CV-290 (이미지 준비중)</div>
+                    <div class="equip-overlay"><h4>고해상도 내시경</h4><p>미세 병변까지 잡아내는 정밀 진단</p></div>
+                </div>
+                <div class="equip-item">
+                    <div class="equip-img">GE Vivid 초음파 (이미지 준비중)</div>
+                    <div class="equip-overlay"><h4>심장·복부 초음파</h4><p>대학병원급 고사양 초음파 장비</p></div>
+                </div>
+                <div class="equip-item">
+                    <div class="equip-img">저선량 CT (이미지 준비중)</div>
+                    <div class="equip-overlay"><h4>저선량 정밀 CT</h4><p>방사선 노출을 최소화한 안전한 촬영</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="doctors section-padding" id="doctor">
+        <div class="container">
+            <div class="chief-doctor">
+                <div class="doc-grid">
+                    <div class="doc-img-placeholder">
+                        <i class="fas fa-user-md" style="font-size: 5rem;"></i>
+                    </div>
+                    <div class="doc-info">
+                        <span class="position">대표원장</span>
+                        <h3>가장 가까운 곳에서<br>평생 건강을 책임집니다.</h3>
+                        <p>단순한 질병 치료를 넘어, 건강한 삶의 동반자가 되겠습니다.</p>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> 서울대학교 의과대학 졸업</li>
+                            <li><i class="fas fa-check-circle"></i> 삼성서울병원 전문의 및 외래교수</li>
+                            <li><i class="fas fa-check-circle"></i> 대한내과학회 평생회원</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+                <div class="staff-slider-section">
+                    <div class="swiper staff-swiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <div class="staff-card">
+                                <div class="staff-img-placeholder"><i class="fas fa-user-md"></i></div>
+                                <div class="staff-info">
+                                    <span class="staff-dept">신장내과</span>
+                                    <h4>박지훈 과장</h4>
+                                    <p>인공신장실 전문의</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="staff-card">
+                                <div class="staff-img-placeholder"><i class="fas fa-user-md"></i></div>
+                                <div class="staff-info">
+                                    <span class="staff-dept">내분비내과</span>
+                                    <h4>정다은 과장</h4>
+                                    <p>당뇨·갑상선 전문의</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="staff-card">
+                                <div class="staff-img-placeholder"><i class="fas fa-user-md"></i></div>
+                                <div class="staff-info">
+                                    <span class="staff-dept">소화기내과</span>
+                                    <h4>김현우 과장</h4>
+                                    <p>내시경 전문의</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="staff-card">
+                                <div class="staff-img-placeholder"><i class="fas fa-user-md"></i></div>
+                                <div class="staff-info">
+                                    <span class="staff-dept">순환기내과</span>
+                                    <h4>이소윤 과장</h4>
+                                    <p>심장초음파 전문</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="staff-card">
+                                <div class="staff-img-placeholder"><i class="fas fa-user-md"></i></div>
+                                <div class="staff-info">
+                                    <span class="staff-dept">내분비내과</span>
+                                    <h4>박준영 과장</h4>
+                                    <p>당뇨·갑상선 전문</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="staff-card">
+                                <div class="staff-img-placeholder"><i class="fas fa-user-md"></i></div>
+                                <div class="staff-info">
+                                    <span class="staff-dept">호흡기내과</span>
+                                    <h4>최지민 과장</h4>
+                                    <p>천식·만성기침 전문</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="news-section section-padding">
+        <div class="container">
+            <div class="title-group">
+                <h2>메디코어 소식</h2>
+            </div>
+            <div class="news-grid">
+                <article class="news-card">
+                    <span class="news-date">2026.03.10</span>
+                    <a href="#" class="news-title">메디코어 내과, 최신 저선량 CT 장비 전격 도입</a>
+                    <p class="news-desc">환자분들의 안전하고 정확한 검진을 위해...</p>
+                </article>
+                <article class="news-card">
+                    <span class="news-date">2026.03.05</span>
+                    <a href="#" class="news-title">대표원장님, 대한내과학회 우수논문상 수상</a>
+                    <p class="news-desc">끊임없이 연구하고 발전하는 병원이 되겠습니다.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="contact">
+        <div class="container">
+            <div class="title-group">
+                <h2>오시는 길</h2>
+                <p>강남역 12번 출구에서 편리하게 찾아오실 수 있습니다.</p>
+            </div>
+            
+            <div class="map-wrapper">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3165.102558694008!2d127.027619!3d37.497942!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x357ca159f812543d%3A0xc47673523f6406e9!2z6rCV64Ko7Jet!5e0!3m2!1sko!2skr!4v1710000000000" 
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+                </iframe>
+            </div>
+            <div class="map-info-footer">
+                <div class="map-info-item">
+                    <p><strong><i class="fas fa-map-marker-alt"></i> 주소</strong></p>
+                    <p>서울 강남구 테헤란로 123 메디타워 5층</p>
+                </div>
+                <div class="map-info-item">
+                    <p><strong><i class="fas fa-subway"></i> 지하철</strong></p>
+                    <p>2호선 강남역 12번 출구 도보 1분</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <section class="cta">
+    <div class="container">
+        <h2>진료 예약 및 상담</h2>
+        <p class="cta-desc">온라인 예약을 통해 대기 없이 진료 받으세요.</p>
+
+        <a href="https://booking.naver.com" target="_blank" class="cta-btn">
+            네이버 예약하기
+        </a>
+    </div>
+   </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo">MEDICORE</div>
+                    <p>상호명: 메디코어내과의원 | 대표: 원장님<br>사업자번호: 000-00-00000</p>
+                </div>
+                <div>
+                    <h4 class="footer-title">Quick Link</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">개인정보처리방침</a></li>
+                        <li><a href="#">이용약관</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copy">© 2026 Studio Epilogue. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <div class="quick-menu">
+        <a href="tel:02-1234-5678" class="quick-item btn-call" title="전화상담"><i class="fas fa-phone"></i></a>
+        <a href="https://pf.kakao.com" target="_blank" class="quick-item btn-kakao"><i class="fas fa-comment"></i></a>
+        <a href="#home" class="quick-item btn-top"><i class="fas fa-arrow-up"></i></a>
+    </div>
+
+    <div class="mobile-bar">
+        <a href="tel:02-1234-5678" class="bar-item"><i class="fas fa-phone"></i>전화상담</a>
+        <a href="https://pf.kakao.com" class="bar-item"><i class="fas fa-comment"></i>카톡상담</a>
+        <a href="https://booking.naver.com" class="bar-item"><i class="fas fa-calendar-alt"></i>진료예약</a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        const swiper = new Swiper('.staff-swiper', {
+            slidesPerView: 1, 
+            spaceBetween: 20,
+            loop: true, 
+            autoplay: {
+            delay: 1800, 
+            disableOnInteraction: false 
+            },
+
+            speed: 800, 
+
+            pagination: { 
+                el: '.swiper-pagination', 
+                clickable: true 
+            },
+
+            breakpoints: {
+                576: { slidesPerView: 2 },
+                768: { slidesPerView: 3 },
+                1024: { slidesPerView: 4 }
+            }
+        });
+    </script>
+</body>
+</html>
